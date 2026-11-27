@@ -183,6 +183,27 @@ const pokemons = [
 
 const lista = document.getElementById("lista")
 const caracteristicas = document.getElementById("caracteristicas")
+const nav = document.getElementById("nav")
+
+const todos = document.createElement("button");
+todos.textContent = "Todos"
+todos.id = "todos"
+
+lista.appendChild(todos)
+
+todos.addEventListener("click", function () {
+    caracteristicas.replaceChildren();
+    const divImagen = document.createElement("div")
+    divImagen.className = "imagenPokemons"
+    for (propiedad of pokemons) {
+        const imagen = document.createElement("img")
+        imagen.src = propiedad.imagen
+        imagen.style.width = "200px"
+        imagen.style.height = "200px"
+        divImagen.appendChild(imagen)
+    }
+    caracteristicas.appendChild(divImagen)
+});
 
 for (let pokemon of pokemons) {
     const ficha = document.createElement("div")
@@ -198,10 +219,6 @@ for (let pokemon of pokemons) {
 
     nombre.addEventListener('click', function () {
         caracteristicas.replaceChildren();
-        
-        const titulo = document.createElement("h2")
-        titulo.textContent = "Características"
-        caracteristicas.appendChild(titulo)
 
         const ficha = document.createElement("div")
         ficha.className = "fichaCaracteristicas"
@@ -231,8 +248,46 @@ for (let pokemon of pokemons) {
 }
 
 
+const tipo = document.createElement("select");
+const defaultOption = document.createElement('option');
+tipo.id = "tipo";
+defaultOption.text = "Tipo"
+defaultOption.value = '';        
+defaultOption.disabled = true;   
+defaultOption.selected = true;
+tipo.prepend(defaultOption)
 
+const sexo = document.createElement("button");
+sexo.id = "sexo";
+sexo.textContent = "Sexo";
 
+const region = document.createElement("button");
+region.id = "region";
+region.textContent = "Region";
 
+const habilidad = document.createElement("button");
+habilidad.id = "habilidad";
+habilidad.textContent = "Habilidad";
 
+nav.appendChild(tipo)
+nav.appendChild(sexo)
+nav.appendChild(region)
+nav.appendChild(habilidad)
 
+let tiposPokemons = [];
+
+tipo.addEventListener("click", function(){
+    for (let tipos of pokemons) {
+        for (let tipo2 of tipos.tipo){
+            tiposPokemons.push(tipo2)
+        }
+    }
+    const arrayLimpio = new Set(tiposPokemons)
+    for (datos in arrayLimpio){
+        console.log(arrayLimpio)
+        const defaultOption = document.createElement('option');
+        defaultOption.text = datos;
+        tipo.prepend(defaultOption)
+    }
+    
+});
