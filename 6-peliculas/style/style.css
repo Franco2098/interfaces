@@ -13,14 +13,20 @@ p{
     align-items: center;
 }
 
-#contenedorPelis{
+#contenedorPelis {
     display: grid;
+    grid-template-columns: 1fr;
     gap: 10px;
-    grid-template-columns: repeat(4, 1fr);
     justify-items: center;
 }
 
 img {
-    width: 350px;
-    height: 350px;
+    width: 300px;
+    height: 434px;
+}
+
+@media (min-width: 768px) {
+    #contenedorPelis {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
